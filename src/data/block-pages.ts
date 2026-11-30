@@ -228,6 +228,11 @@ export const blockPages: BlockPage[] = [
     load: () => import('@/views/blocks/backoffice/OrderDetailView.vue'),
   },
   {
+    label: 'Daily sourcing plan',
+    path: '/backoffice-blocks/daily-sourcing-plan',
+    load: () => import('@/views/blocks/backoffice/DailySourcingPlanView.vue'),
+  },
+  {
     label: 'Customer detail',
     path: '/backoffice-blocks/customer-detail',
     load: () => import('@/views/blocks/backoffice/CustomerDetailView.vue'),
