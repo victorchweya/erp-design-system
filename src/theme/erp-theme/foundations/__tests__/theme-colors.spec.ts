@@ -205,6 +205,8 @@ it('generates semantic, brand, palette, opacity and dark Tailwind utilities from
     ...'bg-surface text-surface text-muted text-color text-muted-color bg-surface-0 dark:bg-surface-900 bg-kale bg-lime bg-carrot text-tamarind bg-kale/50 text-warn/50 bg-ftf-green-500 border-ftf-neutral-200 bg-ftf-purple-950 bg-status-warning text-status-warning-contrast max-w-8xl font-sans shadow-xs rounded-xs animate-fadein'.split(
       ' ',
     ),
+    'bg-emerald-500',
+    'bg-ftf-emerald-500',
     ...Object.entries(primitives).flatMap(([family, shades]) =>
       Object.keys(shades).map((shade) => `bg-ftf-${family}-${shade}`),
     ),
@@ -216,6 +218,8 @@ it('generates semantic, brand, palette, opacity and dark Tailwind utilities from
     ]),
   ]
   const result = { css: compiler.build(candidates) }
+  expect(result.css).not.toContain('.bg-emerald-500')
+  expect(result.css).not.toContain('.bg-ftf-emerald-500')
   for (const variable of [
     '--p-primary-color',
     '--p-primary-contrast-color',
@@ -291,7 +295,9 @@ it('resolves finalized feedback component defaults and input roles from the foun
         resolvedPairValue(role.light.background.value, role.dark.background.value),
       )
       expect($dt(`${component}.${componentSeverity}.color`).value).toBe(
-        resolvedPairValue(role.light.foreground.value, role.dark.foreground.value),
+        component === 'tag' && severity === 'warn'
+          ? primitives.orange!['500']
+          : resolvedPairValue(role.light.foreground.value, role.dark.foreground.value),
       )
     }
     // Toasts use the light surface in light mode and the dark content surface in dark mode.
@@ -338,14 +344,16 @@ it('resolves finalized feedback component defaults and input roles from the foun
   expect(Theme.getCommon().semantic.css).toContain('--p-severity-warn-color:')
 })
 
-it('keeps success emerald and distinct from the Kale primary across components', () => {
-  expect($dt('severity.success.background').value).toBe('light-dark(#2F7D4A,#7BCB91)')
-  expect($dt('severity.success.color').value).toBe('light-dark(#2F7D4A,#7BCB91)')
-  expect($dt('message.success.background').value).toBe('light-dark(#EAF6EE,#163D25)')
-  expect($dt('message.success.color').value).toBe('light-dark(#2F7D4A,#7BCB91)')
+it('uses Lime for success across components and removes the emerald palette', () => {
+  expect($dt('severity.success.background').value).toBe(primitives.olive!['300'])
+  expect($dt('severity.success.color').value).toBe('light-dark(#5C6440,#C2CE86)')
+  expect($dt('message.success.background').value).toBe('light-dark(#F9FAF6,#343A24)')
+  expect($dt('message.success.color').value).toBe('light-dark(#5C6440,#C2CE86)')
   expect($dt('button.success.background').value).not.toBe($dt('button.primary.background').value)
   expect($dt('tag.success.background').value).toBe($dt('message.success.background').value)
   expect($dt('badge.success.background').value).toBe($dt('message.success.background').value)
+  expect(Theme.getCommon().primitive.css).not.toContain('--p-ftf-emerald-')
+  expect(Theme.getCommon().primitive.css).not.toContain('--p-emerald-')
 })
 
 it('shares accessible severity roles with filled, text, and outlined PrimeVue buttons', () => {

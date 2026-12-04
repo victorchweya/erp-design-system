@@ -93,6 +93,7 @@ const specimens = [
 const sections = [
   { id: 'typography-how-to-use', label: 'How to use' },
   ...specimens.map(({ id, label }) => ({ id, label })),
+  { id: 'typography-tables', label: 'Tables' },
   { id: 'typography-weights', label: 'Weights' },
 ]
 const activeSection = useActiveSection(sections.map(({ id }) => id))
@@ -160,6 +161,38 @@ const weights = [
         </section>
 
         <TypographySpecimen v-for="specimen in specimens" :key="specimen.id" v-bind="specimen" />
+
+        <section
+          id="typography-tables"
+          aria-labelledby="typography-tables-title"
+          class="flex scroll-mt-24 flex-col gap-4"
+        >
+          <h2 id="typography-tables-title" class="text-2xl font-medium">Tables</h2>
+          <ul class="list-disc space-y-2 pl-5">
+            <li>Use Rubik at 14px for cell values and supporting text.</li>
+            <li>Use regular (400) for body values and muted supporting text.</li>
+            <li>Use medium (500) for column headings, entity links, totals, and subtotals.</li>
+            <li>
+              Table links have no underline, including on hover. Keep primary colour, medium weight,
+              and a visible keyboard focus indicator.
+            </li>
+            <li>Keep existing compact group captions at 12px, regular, and muted.</li>
+            <li>
+              Left-align text, identifiers, dates, and statuses. Right-align amounts, quantities,
+              and counts with their headings and footers. Use
+              <code>text-right tabular-nums</code> on numeric Columns; numeric identifiers stay
+              left-aligned.
+            </li>
+            <li>
+              Keep units with quantities, retain required precision, and use the shared formatters.
+              Allow names and long descriptions to wrap; keep references and dates on one line.
+            </li>
+            <li>Keep native typography for Tags, buttons, inputs, and other embedded controls.</li>
+            <li>
+              Preserve existing line heights, table density, cell padding, and row-height rules.
+            </li>
+          </ul>
+        </section>
 
         <section
           id="typography-weights"

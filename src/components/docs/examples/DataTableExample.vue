@@ -20,6 +20,6 @@ const products = [
     <Column field="name" header="Produce" sortable /><Column
       field="category"
       header="Category"
-    /><Column field="quantity" header="Crates" sortable />
+    /><Column field="quantity" header="Crates" class="text-right tabular-nums" sortable />
   </DataTable>
 </template>

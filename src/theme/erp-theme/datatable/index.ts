@@ -232,12 +232,23 @@ export const colorScheme = {
 
 export const css = /*css*/ `
     .p-datatable {
+        font-size: dt('font.size.sm');
         border-radius: dt('border.radius.lg');
         overflow: clip;
     }
 
     .p-datatable.p-datatable-sm {
         border-radius: dt('border.radius.md');
+    }
+
+    /* Override legacy per-cell underline utilities without changing focus indicators. */
+    .p-datatable-table a,
+    .p-datatable-table .p-button-link .p-button-label {
+        text-decoration: none !important;
+    }
+
+    .p-datatable .p-datatable-header-cell.text-right > .p-datatable-column-header-content {
+        justify-content: flex-end;
     }
 
     /* Paint the frame above cell backgrounds to keep rounded corners continuous. */

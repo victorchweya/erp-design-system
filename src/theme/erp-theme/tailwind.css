@@ -1,4 +1,8 @@
 /* Tailwind aliases reference the standalone preset; palette values stay in foundations/palette.ts. */
+@theme {
+  --color-emerald-*: initial;
+}
+
 @theme inline {
   --container-8xl: 90rem;
 
@@ -13,18 +17,6 @@
 
   --color-status-info: var(--p-status-info-background);
   --color-status-info-contrast: var(--p-status-info-color);
-
-  --color-ftf-emerald-50: var(--p-ftf-emerald-50);
-  --color-ftf-emerald-100: var(--p-ftf-emerald-100);
-  --color-ftf-emerald-200: var(--p-ftf-emerald-200);
-  --color-ftf-emerald-300: var(--p-ftf-emerald-300);
-  --color-ftf-emerald-400: var(--p-ftf-emerald-400);
-  --color-ftf-emerald-500: var(--p-ftf-emerald-500);
-  --color-ftf-emerald-600: var(--p-ftf-emerald-600);
-  --color-ftf-emerald-700: var(--p-ftf-emerald-700);
-  --color-ftf-emerald-800: var(--p-ftf-emerald-800);
-  --color-ftf-emerald-900: var(--p-ftf-emerald-900);
-  --color-ftf-emerald-950: var(--p-ftf-emerald-950);
 
   --color-ftf-green-50: var(--p-ftf-green-50);
   --color-ftf-green-100: var(--p-ftf-green-100);

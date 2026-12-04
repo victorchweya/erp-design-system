@@ -9,7 +9,7 @@ const examples = [
     id: 'tag-0',
     title: 'Severities',
     description:
-      'Order statuses, from left: primary (the default), secondary, success, info, warn, danger, and contrast. Primary uses Kale and success uses emerald. Help is a Button-only severity.',
+      'Order statuses, from left: primary (the default), secondary, success, info, warn, danger, and contrast. Primary uses Kale and success uses Lime. Help is a Button-only severity.',
     component: TagSeverityExample,
     code: code0,
   },

@@ -134,7 +134,7 @@ Use semantic utilities for interface roles:
 <div class="bg-danger text-danger-contrast">Danger fill</div>
 ```
 
-Semantic utilities adapt to light and dark mode. Success shares the primary colours; warning uses the orange ramp. Pair coloured backgrounds with their matching contrast text. Carrot uses dark contrast text on filled controls; use `text-warn` for warning text on the content background.
+Semantic utilities adapt to light and dark mode. Success uses the Lime/Olive palette, distinct from the Kale primary; warning uses the orange ramp. Pair coloured backgrounds with their matching contrast text. Carrot uses dark contrast text on filled controls; use `text-warn` for warning text on the content background.
 
 Fixed brand colours and raw FTF ramps keep their values across modes. Raw ramp utilities use the `ftf` namespace, for example `bg-ftf-green-500` and `bg-ftf-yellow-100`. The corresponding PrimeVue palette token is `ftf.green.500`, exposed as `--p-ftf-green-500`.
 

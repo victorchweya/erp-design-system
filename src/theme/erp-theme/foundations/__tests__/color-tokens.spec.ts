@@ -20,6 +20,7 @@ it('preserves core FTF values and records the distinct purple 950 decision', () 
     ['Tamarind', '#4C352B'],
   ])
   expect(() => colorValue('neutral.850')).toThrow('Undefined FTF color')
+  expect(() => colorValue('emerald.500')).toThrow('Undefined FTF color')
   expect(colorValue('purple.950').value).toBe('#2B1721')
   expect(contrastRatio(colorValue('purple.950').value, '#FFFFFF')).toBeGreaterThan(
     contrastRatio(colorValue('purple.900').value, '#FFFFFF'),
@@ -79,10 +80,10 @@ it('uses orange for warnings and dark contrast text on the Carrot fill', () => {
   ).toBeGreaterThanOrEqual(4.5)
 })
 
-it('uses an accessible emerald success scale distinct from the Kale primary', () => {
+it('uses the accessible Lime success scale distinct from the Kale primary', () => {
   const success = semanticColors.find((role) => role.name === 'success')!
-  expect(success.light.background.value).toBe('#2F7D4A')
-  expect(success.dark.background.value).toBe('#7BCB91')
+  expect(success.light.background.value).toBe(colorValue('olive.300').value)
+  expect(success.dark.background.value).toBe(colorValue('olive.300').value)
   expect(success.light.background.value).not.toBe(colorValue('green.500').value)
   expect(
     contrastRatio(success.light.foreground.value, success.light.background.value),

@@ -39,7 +39,8 @@ const activeSection = useActiveSection(sections.map(({ id }) => id))
             Links use primary text, an underline with a four-pixel offset, and the shared focus
             indicator. Entity references such as order numbers add
             <Tag severity="secondary"><code>font-medium</code></Tag
-            >.
+            >. Table links omit the underline in all states and keep primary colour, medium weight,
+            and visible keyboard focus.
           </p>
           <p class="leading-relaxed text-muted-color">
             PrimeVue Button supports navigation without losing link semantics. Use
@@ -65,9 +66,9 @@ const activeSection = useActiveSection(sections.map(({ id }) => id))
         <section id="link-accessibility" class="flex scroll-mt-24 flex-col gap-4">
           <h2 class="text-2xl font-medium">Accessibility</h2>
           <p class="leading-relaxed text-muted-color">
-            Keep links underlined so colour is not the only visual cue. Preserve a visible keyboard
-            focus indicator and write labels that identify the destination. If a link opens a new
-            tab, show an external-link icon and include hidden explanatory text.
+            Keep inline prose links underlined so colour is not the only visual cue. Preserve a
+            visible keyboard focus indicator and write labels that identify the destination. If a
+            link opens a new tab, show an external-link icon and include hidden explanatory text.
           </p>
           <p class="leading-relaxed text-muted-color">
             Do not create disabled links. Show unavailable navigation as plain text or omit it until

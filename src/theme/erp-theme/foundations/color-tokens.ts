@@ -488,12 +488,13 @@ export const colorRoles: ColorRole[] = [
     backgroundToken: 'message.success.background',
     scope: 'component',
     purpose:
-      'Emerald success text and icon on a soft emerald surface. Tag, Badge, and Toast share this pair.',
+      'Lime success text and icon on a soft Olive surface. Tag, Badge, and Toast share this pair.',
     group: 'status',
     evidence: 'FTF decision',
-    source: 'FTF decision · emerald feedback pairs distinguish success from primary actions.',
-    light: pair('emerald.500', 'emerald.50'),
-    dark: pair('emerald.300', 'emerald.900'),
+    source:
+      'FTF decision · the Lime/Olive palette distinguishes success from Kale primary actions.',
+    light: pair('olive.700', 'olive.50'),
+    dark: pair('olive.300', 'olive.900'),
   },
   {
     name: 'message.warn.color',
@@ -658,18 +659,18 @@ const severityDefinitions = {
   },
   success: {
     light: {
-      foreground: 'neutral.0',
-      background: 'emerald.500',
-      hover: 'emerald.600',
-      active: 'emerald.700',
-      text: 'emerald.500',
+      foreground: 'neutral.900',
+      background: 'olive.300',
+      hover: 'olive.400',
+      active: 'olive.500',
+      text: 'olive.700',
     },
     dark: {
-      foreground: 'emerald.950',
-      background: 'emerald.300',
-      hover: 'emerald.200',
-      active: 'emerald.100',
-      text: 'emerald.300',
+      foreground: 'neutral.900',
+      background: 'olive.300',
+      hover: 'olive.200',
+      active: 'olive.100',
+      text: 'olive.300',
     },
   },
   info: {

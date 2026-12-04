@@ -323,6 +323,10 @@ export const css = /*css*/ `
         align-items: flex-start;
     }
 
+    .p-message-warn .p-message-icon {
+        color: dt('ftf.orange.500');
+    }
+
     :is(
         .p-message-info,
         .p-message-success,

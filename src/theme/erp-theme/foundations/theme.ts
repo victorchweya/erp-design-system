@@ -5,7 +5,7 @@ const modes = ['light', 'dark'] as const
 type Mode = (typeof modes)[number]
 
 const messageBorderTokens: Record<string, Record<Mode, string>> = {
-  success: { light: 'emerald.100', dark: 'emerald.800' },
+  success: { light: 'olive.100', dark: 'olive.800' },
   info: { light: 'indigo.100', dark: 'indigo.800' },
   warn: { light: 'orange.100', dark: 'orange.800' },
   error: { light: 'red.100', dark: 'red.800' },
@@ -183,7 +183,13 @@ function componentScheme(mode: Mode) {
     icon: { color: chipColors.color },
     removeIcon: { color: chipColors.color },
   }
-  return { message, tag, badge: tag, toast, chip }
+  return {
+    message,
+    tag: { ...tag, warn: { ...tag.warn, color: '{ftf.orange.500}' } },
+    badge: tag,
+    toast,
+    chip,
+  }
 }
 
 const light = componentScheme('light')
